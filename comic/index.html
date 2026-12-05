@@ -10,7 +10,7 @@
 /* VOICE occasion: a gag strip, warm and silly
    IDEA a printed Sunday comic page lying on a deep blue tablecloth
    PICTURE five inked panels: bread, wine, "Oh!", the scurry, the dessert reveal
-   COLOUR paper white, fresco ochre walls, Jesus' red robe + blue mantle, gold halo, lemonade yellow
+   COLOUR paper white, fresco ochre walls, Jesus' red robe + blue mantle, gold halo, murky lemonade
    TYPE Bangers for title and sound effects + Comic Neue bold for balloons
    LAYOUT 2x2 panels then one wide finale; one column on phones */
 :root{color-scheme:light;--bg:#1c2546;--paper:#fffaf0;--ink:#1c1a17}
@@ -47,7 +47,7 @@ h1{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:clamp(36px,6v
 <figure class="p"><svg id="p2" viewBox="0 0 400 300" role="img" aria-label="Close-up, Jesus raises a goblet: This wine is my blood. Do this in remembrance of me. A disciple sheds a tear."></svg></figure>
 <figure class="p"><svg id="p3" viewBox="0 0 400 300" role="img" aria-label="Jesus perks up, finger raised: Oh! And dessert! The disciples look puzzled."></svg></figure>
 <figure class="p"><svg id="p4" viewBox="0 0 400 300" role="img" aria-label="Jesus scurries off through the swinging kitchen doors. Peter: Dessert?"></svg></figure>
-<figure class="p wide"><svg id="p5" viewBox="0 0 800 340" role="img" aria-label="Moments later, Jesus bursts back through the swinging doors in a chef's smock, carrying lemonade and a plate of fudge: Who wants dessert?!? The disciples cheer."></svg></figure>
+<figure class="p wide"><svg id="p5" viewBox="0 0 800 340" role="img" aria-label="Moments later, Jesus comes back through the swinging doors in a chef's smock and hat, carrying murky lemonade and lumpy burnt brownies: Who wants brownies and lemonade!? The disciples cheer, mostly."></svg></figure>
 </div>
 </main>
 <script>
@@ -207,7 +207,7 @@ const draw=(id,s)=>{document.getElementById(id).innerHTML=s};
   r+=`<path d="M-6 -110Q-30 -112 -40 -94Q-28 -98 -20 -92Q-30 -88 -34 -78Q-18 -88 -4 -88Z" fill="${J.hair}" stroke="${K}" stroke-width="2"/>`;
   r+=face(6,-96,15,{long:1,hair:J.hair,beard:1,skin:J.skin,eyes:'wide',look:3,mouth:'grin'});
   g+=`<g transform="translate(232 252) rotate(14)">${r}</g>`;
-  g+=fx(336,72,'SWISH!',26,-6,'#f6a23a')+fx(120,288,'scurry scurry',20,-3,'#f6d55c');
+  g+=fx(336,72,'SWISH!',26,-6,'#f6a23a');
   g+=bal(10,90,106,40,['Dessert?'],100,142,17);
   draw('p4',g);
 }
@@ -226,26 +226,29 @@ const draw=(id,s)=>{document.getElementById(id).innerHTML=s};
   g+=table(-10,440,T,268)+goblet(80,214)+plate(150,216)+crumbs(150,214)+goblet(220,214)+plate(290,216)+goblet(362,214)+crumbs(410,214);
   g+=`<path d="M632 112q-14 30 0 60M632 188q-14 30 0 60M618 126q-9 20 0 40M618 202q-9 20 0 40" fill="none" stroke="#6e4a33" stroke-width="2.5" stroke-linecap="round"/>`;
   g+=`<ellipse cx="540" cy="326" rx="72" ry="7" fill="#000" opacity=".2"/>`;
-  g+=`<path d="M496 218L584 218L596 318L484 318Z" fill="${J.robe}" stroke="${K}" stroke-width="2.2"/><path d="M516 226L510 314M540 226V316M564 226L572 314" stroke="#8f2a23" stroke-width="2"/>`;
+  g+=`<path d="M492 240L588 240L596 318L484 318Z" fill="${J.robe}" stroke="${K}" stroke-width="2.2"/><path d="M516 248L510 314M540 248V316M564 248L572 314" stroke="#8f2a23" stroke-width="2"/>`;
   g+=`<ellipse cx="518" cy="322" rx="14" ry="5" fill="#6b4426" stroke="${K}" stroke-width="1.8"/><ellipse cx="562" cy="322" rx="14" ry="5" fill="#6b4426" stroke="${K}" stroke-width="1.8"/><path d="M508 320h20M552 320h20" stroke="${J.skin}" stroke-width="3"/>`;
-  g+=`<path d="M502 134Q502 124 514 124L566 124Q578 124 578 134L584 218L496 218Z" fill="#fbfaf4" stroke="${K}" stroke-width="2.2"/><path d="M552 128L556 218" stroke="#c9c4b4" stroke-width="2"/><path d="M500 212L582 212" stroke="#e3dfd2" stroke-width="3"/>`;
-  [[532,148],[534,172],[566,148],[568,172]].forEach(([x,y])=>{g+=`<circle cx="${x}" cy="${y}" r="3.2" fill="#e8e2cf" stroke="${K}" stroke-width="1.4"/>`});
-  g+=`<path d="M522 118L558 118L558 130L522 130Z" fill="#fbfaf4" stroke="${K}" stroke-width="2"/>`;
+  g+=`<path d="M498 134Q498 124 510 124L570 124Q582 124 582 134L590 248L490 248Z" fill="#fff" stroke="${K}" stroke-width="2.6"/><path d="M548 126Q562 150 566 248" fill="none" stroke="${K}" stroke-width="2"/><path d="M494 238L586 238" stroke="#dcd6c6" stroke-width="3"/><path d="M506 138q10 4 14 0" fill="none" stroke="${K}" stroke-width="1.6"/>`;
+  [[530,140],[531,158],[572,140],[574,158]].forEach(([x,y])=>{g+=`<circle cx="${x}" cy="${y}" r="3.6" fill="${K}"/><circle cx="${x-1}" cy="${y-1}" r="1.1" fill="#fff"/>`});
+  g+=`<path d="M520 116L560 116L560 130L520 130Z" fill="#fff" stroke="${K}" stroke-width="2.2"/><path d="M528 128L552 128L540 142Z" fill="#d9473b" stroke="${K}" stroke-width="1.6"/>`;
   g+=face(540,100,20,{halo:1,long:1,hair:J.hair,beard:1,skin:J.skin,eyes:'happy',mouth:'grin'});
-  g+=`<ellipse cx="540" cy="198" rx="80" ry="12" fill="#c3cad0" stroke="${K}" stroke-width="2.2"/><ellipse cx="540" cy="196" rx="70" ry="8.5" fill="#e4e8eb"/>`;
-  g+=arm([[506,138],[478,176],[466,195]],'#fbfaf4',J.skin,7)+arm([[574,138],[602,176],[614,195]],'#fbfaf4',J.skin,7);
-  g+=`<path d="M488 152Q470 160 488 182" fill="none" stroke="${K}" stroke-width="5"/><path d="M488 152Q470 160 488 182" fill="none" stroke="#dff0f7" stroke-width="2"/>`;
-  g+=`<path d="M484 196L488 146Q488 138 495 138L517 138Q524 138 524 146L528 196Z" fill="#e4f3f9" stroke="${K}" stroke-width="2"/><path d="M487 194L490 156L522 156L525 194Z" fill="#f5d74a"/><rect x="494" y="160" width="9" height="9" rx="1.5" transform="rotate(14 498 164)" fill="#fff" opacity=".85" stroke="#9bbfcc"/><rect x="508" y="168" width="9" height="9" rx="1.5" transform="rotate(-10 512 172)" fill="#fff" opacity=".85" stroke="#9bbfcc"/><path d="M484 196L488 146Q488 138 495 138L517 138Q524 138 524 146L528 196Z" fill="none" stroke="${K}" stroke-width="2"/><path d="M493 146v40" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/><path d="M524 142l7 -4l-6 8Z" fill="#e4f3f9" stroke="${K}" stroke-width="1.6"/>`;
-  g+=`<circle cx="518" cy="140" r="9" fill="#f5d74a" stroke="${K}" stroke-width="1.8"/><circle cx="518" cy="140" r="6" fill="#fbe98a"/><path d="M518 134v12M512 140h12M514 136l8 8M522 136l-8 8" stroke="#e8c23a" stroke-width="1"/>`;
-  [530,549].forEach(x=>{g+=`<path d="M${x+8} 172L${x+17} 150" stroke="#d9473b" stroke-width="3" stroke-linecap="round"/><path d="M${x} 166L${x+16} 166L${x+14} 195L${x+2} 195Z" fill="#e4f3f9" stroke="${K}" stroke-width="1.8"/><path d="M${x+.8} 174L${x+15.2} 174L${x+13.8} 193L${x+2.2} 193Z" fill="#f5d74a"/>`});
-  g+=`<ellipse cx="594" cy="193" rx="26" ry="6" fill="#fff" stroke="${K}" stroke-width="1.8"/>`;
-  [[573,180],[587,180],[601,180],[580,169],[594,169],[587,158]].forEach(([x,y])=>{g+=`<rect x="${x}" y="${y}" width="14" height="11" rx="1.5" fill="#5b3219" stroke="${K}" stroke-width="1.5"/><rect x="${x+1.5}" y="${y+1.5}" width="11" height="3" fill="#7d4a28"/>`});
-  g+=`<ellipse cx="594" cy="160" rx="3" ry="2" fill="#c9a26a"/><path d="M582 150q-5 -7 0 -13q5 -7 0 -13M596 148q-5 -7 0 -13q5 -7 0 -13" fill="none" stroke="#8a5a2b" stroke-width="1.8" opacity=".55" stroke-linecap="round"/>`;
-  g+=star(462,144,9)+star(624,150,8)+star(610,112,6)+star(472,112,5);
+  g+=`<path d="M521 74Q506 68 510 52Q506 34 524 36Q528 20 542 24Q556 16 562 32Q578 34 572 52Q578 66 559 74Z" fill="#fff" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/><path d="M530 72q-4 -14 0 -28M541 72q-2 -16 0 -34M552 72q3 -14 0 -28" fill="none" stroke="#cfcab9" stroke-width="2"/><rect x="519" y="70" width="42" height="15" rx="3" fill="#fff" stroke="${K}" stroke-width="2.4"/>`;
+  g+=`<ellipse cx="540" cy="218" rx="80" ry="12" fill="#b9bfc4" stroke="${K}" stroke-width="2.2"/><ellipse cx="540" cy="216" rx="70" ry="8.5" fill="#d9dde0"/>`;
+  g+=arm([[504,138],[476,192],[466,215]],'#fff',J.skin,7)+arm([[576,138],[604,192],[614,215]],'#fff',J.skin,7);
+  g+=`<path d="M488 172Q470 180 488 202" fill="none" stroke="${K}" stroke-width="5"/><path d="M488 172Q470 180 488 202" fill="none" stroke="#e2ece6" stroke-width="2"/>`;
+  g+=`<path d="M484 216L488 166Q488 158 495 158L517 158Q524 158 524 166L528 216Z" fill="#e2ece6" stroke="${K}" stroke-width="2"/><path d="M487 214L490 180L522 180L525 214Z" fill="#c2bb5c"/><path d="M490 180L522 180" stroke="#9c9440" stroke-width="2"/>`;
+  [[496,190],[510,186],[503,200],[516,205],[494,207],[514,194]].forEach(([x,y])=>{g+=`<circle cx="${x}" cy="${y}" r="1.6" fill="#7c7428"/>`});
+  g+=`<path d="M484 216L488 166Q488 158 495 158L517 158Q524 158 524 166L528 216Z" fill="none" stroke="${K}" stroke-width="2"/><path d="M524 162l7 -4l-6 8Z" fill="#e2ece6" stroke="${K}" stroke-width="1.6"/>`;
+  g+=`<ellipse cx="518" cy="160" rx="8" ry="5.5" transform="rotate(-18 518 160)" fill="#bfa648" stroke="#6e5a22" stroke-width="1.8"/><path d="M513 160q5 -3 10 1" stroke="#6e5a22" stroke-width="1.2" fill="none"/>`;
+  [530,549].forEach(x=>{g+=`<path d="M${x+8} 194L${x+12} 178Q${x+15} 172 ${x+20} 180" fill="none" stroke="#b8a48a" stroke-width="3" stroke-linecap="round"/><path d="M${x} 188L${x+16} 188L${x+14} 216L${x+2} 216Z" fill="#e2ece6" stroke="${K}" stroke-width="1.8"/><path d="M${x+.9} 197L${x+15.1} 197L${x+13.8} 214L${x+2.2} 214Z" fill="#c2bb5c"/>`});
+  g+=`<ellipse cx="594" cy="214" rx="26" ry="6" fill="#fff" stroke="${K}" stroke-width="1.8"/>`;
+  [[572,201,-6],[587,202,4],[601,200,-3],[579,191,9],[595,190,-8],[587,180,16]].forEach(([x,y,a])=>{g+=`<g transform="rotate(${a} ${x+7} ${y+5})"><path d="M${x} ${y+2}Q${x+3} ${y-1} ${x+7} ${y+1}Q${x+11} ${y-2} ${x+15} ${y+2}L${x+14} ${y+11}Q${x+7} ${y+13} ${x+1} ${y+11}Z" fill="#3a2316" stroke="${K}" stroke-width="1.6"/><circle cx="${x+4}" cy="${y+5}" r="1.6" fill="#140b06"/><circle cx="${x+11}" cy="${y+8}" r="1.3" fill="#140b06"/></g>`});
+  g+=`<path d="M580 172q-5 -6 0 -11q5 -6 0 -11M594 170q-5 -6 0 -11q5 -6 0 -11M606 174q-5 -6 0 -11q5 -6 0 -11" fill="none" stroke="#7f9150" stroke-width="2" opacity=".8" stroke-linecap="round"/>`;
+  g+=`<path d="M614 160q14 -10 6 -20q-8 -8 -14 4" fill="none" stroke="${K}" stroke-width="1.2" stroke-dasharray="2 3"/><ellipse cx="609" cy="161" rx="4" ry="2.8" fill="#cfe3ec" opacity=".85" stroke="${K}" stroke-width=".8" transform="rotate(-30 609 161)"/><circle cx="613" cy="164" r="2.6" fill="${K}"/>`;
   g+=fx(712,62,'SWING!',30,6,'#f6a23a');
   g+=cap(14,12,184,38,'Moments later…',20);
-  g+=bal(14,70,72,40,['Me!'],44,140,22)+bal(122,62,110,40,['Me! Me!'],184,136,22)+bal(250,92,166,40,['Is that fudge?!'],322,144,18);
-  g+=bal(318,8,350,54,['Who wants dessert?!?'],528,76,28);
+  g+=bal(14,70,72,40,['Me!'],44,140,22)+bal(122,62,110,40,['Me! Me!'],184,136,22)+bal(262,104,60,34,['Um…'],318,150,18);
+  g+=bal(322,8,180,94,['Who wants','brownies and','lemonade!?'],516,104,24);
   draw('p5',g);
 }
 }
